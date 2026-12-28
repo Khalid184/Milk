@@ -267,7 +267,7 @@ function home(tab='l'){app.replaceChildren(el('h1','','Milk Hygiene'),el('p','',
 const tabs=el('div');tabs.style.cssText='display:flex;gap:8px;direction:ltr';
 for(const [k,t] of [['l','Lectures'],['p','Exam papers']]){const b=el('button',k==tab?'ok':'',t);b.onclick=()=>home(k);tabs.append(b)}
 app.append(tabs);
-const groups=tab=='l'?Object.keys(L).map(k=>[L[k],D.filter(q=>q[0]==k),'']):[['Mansoura 2025','Mansoura 2025, Q'],['Mid-term','Mid-term, Q'],['Milk MCQ 1','MCQ 1, Q'],['Technology & HACCP','Tech, Q'],['All milk MCQs','All MCQs, Q'],['Revision MCQ','Revision, Q']].map(([t,p])=>[t,D.filter(q=>q[1].includes(p)),p]);
+const groups=tab=='l'?Object.keys(L).map(k=>[L[k],D.filter(q=>q[0]==k),'']):[['Mansoura 2025','Mansoura 2025, Q'],['Mid-term','Mid-term, Q'],['Milk MCQ 1','MCQ 1, Q'],['Technology & HACCP','Tech, Q'],['All milk MCQs','All MCQs, Q'],['Revision MCQ','Revision, Q'],['Questions book','Book, Q'],['True / False','T/F, Q']].map(([t,p])=>[t,D.filter(q=>q[1].includes(p)),p]);
 for(const [t,a,p] of groups){const n=q=>parseInt(p?q[1].split(p)[1]:q[1].split(', Q')[1]);btn(t+' ('+a.length+')',()=>list(t,[...a].sort((x,y)=>n(x)-n(y))),'en')}}
 const add3=(l,p,n,s,o,x)=>D.push([l,p+', Q'+n,s,o,x||'']),A='Mansoura 2025',B='Mid-term';
 Object.assign(L,{3:'Chemical properties of milk',5:'Dairy microbiology & fermentation'});
@@ -545,8 +545,7 @@ for(const [n,a,s,x] of [
 [85,1,"Scarlet fever is a disease of human origin."],
 [86,0,"Phosphatase and lipase are enzymes of sanitary importance."]
 ])D.push([13,'T/F, Q'+n,s,a?'True|False':'False|True',x||'الإجابة الصح: '+(a?'True':'False')]);
-for(let k=D.length-1;k>=0;k--)if(D[k][0]==13)D.splice(k,1);
-delete L[13];
+L[13]='True / False';
 for(const [l,n,s,o] of [
 [8,2,"The milk ring test is a serological test for detecting:","Brucella|TB|Salmonella|E. coli"],
 [11,19,"All are of animal origin EXCEPT:","Hepatitis A virus|FMD|Anthrax|Brucellosis"],
@@ -561,5 +560,164 @@ for(const [l,n,s,o] of [
 [5,65,"Organisms growing at freezing temperature (-18°C):","Psychrophilic|Psychrotrophic|Mesophilic|Thermoduric"],
 [6,'35 (MCQ 2)',"Biosecurity: broad spectrum disinfectant sprayed at ...... ml/m²:","300|3|30|200"]
 ])D.push([l,'Revision, Q'+n,s,o,'الإجابة الصح: '+o.split('|')[0]]);
+L[12]='Dairy technology & HACCP';
+for(const [l,n,s,o] of [
+[4,1,"Least effect on the nutritive value of milk:","HTST|UHT|Boiling|In-container sterilization"],
+[5,2,"A thick mat of mold appears on milk in the ...... period.","Neutralizing|Putrefaction|Souring|Germicidal"],
+[9,3,"Dysentery-like food infection is caused by:","Enteroinvasive E. coli|Aeromonas hydrophila|L. monocytogenes|Anthrax"],
+[5,7,"Lowest requirement for nutrients:","Molds|Gram +ve bacteria|Gram -ve bacteria|Yeasts"],
+[5,10,"Microaerophilic organisms:","Lactobacilli|Bacilli|Clostridia|Molds"],
+[8,11,"Indicator of poor factory sanitation:","Coliforms and enterococci|S. aureus|Coliforms only|Enterococci only"],
+[9,12,"Cl. perfringens enterotoxin is produced during ...... and is:","Sporulation, heat labile|Vegetation, labile|Vegetation, stable|Sporulation, stable"],
+[1,13,"NOT a mammary gland product:","γ-casein|α-casein|β-casein|κ-casein"],
+[3,14,"Fat in milk is present as:","Oil in water emulsion|Water in oil emulsion|Suspension|Colloid"],
+[3,15,"Fatty acid arising only by de novo synthesis:","Lauric|Stearic|Palmitic|Linolenic"],
+[5,16,"Souring and gassiness may be caused by:","E. coli and Cl. butyricum|E. coli only|Cl. butyricum only|Str. thermophilus"],
+[5,17,"Aerobic spore formers secreting rennin-like enzyme cause:","Sweet curdling|Alkaline fermentation|Bitterness|Acid proteolysis"],
+[11,19,"NOT a parasitic disease from raw milk:","Pasteurellosis|Amoebiasis|Toxoplasmosis|Giardiasis"],
+[9,21,"Causes toxico-infection:","Cl. perfringens|B. cereus|S. aureus|Cl. botulinum"],
+[8,22,"NOT a field test for mastitis:","CAMP test|Strip cup test|Negretti test|CMT"],
+[12,28,"First step in cleaning dairy utensils is washing with:","Cold water|Hot water|Hot detergent|Lipolytic agent"],
+[1,30,"Modifier protein of galactosyl transferase in lactose synthesis:","Lactalbumin|Casein|Lactoglobulin|Lactalbumin and lactoglobulin"],
+[8,32,"All increase in mastitis EXCEPT:","Casein|Lactalbumin|Lactoglobulin|Koestler number"],
+[5,36,"Convert proteins to amino acids causing bitterness and sweet curdling:","Proteolytic organisms|Lipolytic organisms|Lactase|Saprophytes"],
+[5,37,"NOT an exterior source of contamination:","Mastitis|Atmosphere|Flies|Milk equipment"],
+[9,42,"Illness spread by a food worker coughing or sneezing:","S. aureus|Salmonella|Cl. perfringens|Trichinella"],
+[9,43,"S. aureus poisoning symptoms occur within ...... hours.","2-6|1-2|5-72|12-36"],
+[9,45,"Most common symptoms of food poisoning:","Nausea and vomiting|Joint pain|Headache|Visual disturbance"],
+[3,48,"Solid forms of lactose:","α monohydrate, α and β anhydride|α monohydrate, β and β anhydride|α monohydrate, κ and α anhydride|β monohydrate, α and γ anhydride"],
+[3,50,"High peroxide value in milk indicates:","Oxidative rancidity|Hydrolytic rancidity|Ketonic rancidity|Mastitis"],
+[8,55,"Yellowish mucoid milk sediment indicates:","Mastitis|Normal milk|Fecal pollution|Ketosis"],
+[5,56,"Dextrose tartaric acid agar is selective for:","Yeast and mold|Enterococci|Brucella|TB"],
+[5,57,"Minimum Aw for xerophilic molds:","0.65|0.88|0.61|0.75"],
+[5,60,"Sweet curdling is caused by:","B. subtilis|Cl. perfringens|Coliforms|Torula spherica"],
+[5,61,"Acid proteolysis is caused by:","Micrococcus caseolyticus|Pseudomonas|Achromobacter|Serratia"],
+[2,64,"Isoelectric point of casein is at pH:","4.7|5.2|6.3|5.4"],
+[4,68,"Water soluble vitamin:","C|A|D|K"],
+[8,75,"Increases in mastitis:","Catalase enzyme|Casein|Milk fat|Lactose"],
+[12,77,"Preheating before in-container sterilization:","80°C for 10 minutes|110-120°C for 15-40 min|72°C for 15 sec|63°C for 30 min"],
+[10,82,"Aflatoxin residues in milk attach mainly to:","Casein|Fat|Lactose|All"],
+[10,83,"Pesticide residues in milk attach mainly to:","Fat|Casein|Lactose|All"],
+[10,84,"Units of residues and contaminants in milk:","Milligram to picogram|Liter and milliliter|Cubic meter and feet|All"],
+[2,85,"Milk odor is more pronounced when milk is:","Slightly warm|Cooled|Aerated|Cooled and aerated"],
+[2,90,"Low refractive index of milk serum indicates:","Addition of water|Partial skimming|Preservatives|Water and skimming"],
+[10,92,"Milko-tester measures light scatter by:","Fat globules|Casein particles|Lactose|Chloride"],
+[2,93,"...... of milk is due to casein.","Adhesiveness|Yellow color|Bluish tinge|Refractive index"],
+[2,95,"Slight acidity of normal milk is due to:","All of these|Casein and albumin|Phosphate and citrate|CO2"],
+[12,97,"Test depending on fat extraction by a solvent:","Rose Gottlieb|Hortvet|Kjeldahl|Gerber"],
+[8,99,"Casein number (77-80) in mastitis:","Decreases|Increases|Doubles|Does not change"],
+[10,102,"Added water is detected by:","Refractive index and freezing point|Ash|Refractive index only|Freezing point only"],
+[10,104,"Hotis test detects:","Str. agalactiae only|Staph. aureus|Enterobacteriaceae|All streptococci"],
+[1,105,"Lactose in colostrum compared with normal milk:","Lower|Higher|Same|Absent"],
+[5,107,"Coagulation of milk without rise in acidity:","Sweet curdling|Alcoholic fermentation|Whipped cream|Bitty cream"],
+[5,108,"Highest bacterial count during milking is in:","First milk|Last strippings|Middle milk|All equal"],
+[8,110,"Somatic cell count indicates udder problem above:","500,000|10,000|5,000|100,000"],
+[10,111,"Higher reductase level in milk indicates:","Low keeping quality|High keeping quality|No relation|Added water"],
+[5,116,"Splitting fat globule membrane by lecithinase gives:","Bitty cream|Alkaline production|Whipped cream|Sweet curdling"],
+[9,117,"Causes food poisoning INFECTION:","S. enteritidis|Cl. botulinum|L. lactis|None"]
+])D.push([l,'Book, Q'+n,s,o,'⚠️ الإجابة: '+o.split('|')[0]+'. لسه ما راجعتهاش على المحاضرة.']);
+for(const [n,a,s] of [
+[1,0,"Milk drawn from the udder of a healthy cow is sterile."],
+[2,1,"Raw milk generally contains more than 1000 bacteria/ml."],
+[3,0,"The length of the germicidal period depends on the time of heat treatment."],
+[5,0,"Mineral content of milk is not altered by feed."],
+[6,1,"The first streams of milk are more contaminated than the last."],
+[8,1,"Linoleic fatty acid cannot be manufactured in the body."],
+[14,0,"Thermodurics can multiply in cold conditions."],
+[16,1,"Milk has all the essential amino acids."],
+[17,1,"Lactose decreases towards the end of lactation."],
+[18,1,"Dairy farm water supply must be cleaned and disinfected periodically."],
+[19,0,"Staph. aureus is a good indicator of fecal pollution of milk."],
+[20,0,"α-lactoglobulin plays an important role in lactose synthesis."]
+])D.push([13,'T/F, Q'+n+' (Book)',s,a?'True|False':'False|True','الإجابة: '+(a?'True':'False')]);
+for(const [l,n,s,o,x] of [
+[3,5,"Melting point of milk fat is affected by all EXCEPT:","Animal age|Animal feed|Animal breed|Season"],
+[10,6,"About 2-5 liberated oxygen in the catalase tube indicates:","Normal milk|Bad milk|Fair milk|Poor milk","سكشن 8-9: الحد 2.5."],
+[12,9,"Milk is rapidly cooled after UHT to:","All of these|Stop growth of spoilage bacteria|Reduce thermal damage|Extend shelf life"],
+[3,18,"Casein is precipitated as Ca caseinate by:","Alcohol|Acid|Rennet|None"],
+[8,20,"Str. agalactiae colonies on Edwards medium are:","Violet|Yellow|Pink|Green"],
+[12,23,"Can remove hardness of water:","Sodium carbonate|Caustic soda|Both|None"],
+[12,24,"Microfiltration extends the shelf life of:","Pasteurized milk|In-container sterilized milk|UHT milk|All"],
+[12,25,"Complex phosphate detergent has:","All of these|Good wetting|Good emulsifying|Good rinsing"],
+[12,35,"Advantage of in-container sterilization:","No post-sterilization contamination|Less mineral deterioration|Less color and taste change|All"],
+[5,38,"NOT a naturally present inhibitory substance:","Nisin|Lactoferrin|Anti-coliform A|Maltiness"],
+[5,53,"Cooling right after pasteurization stops the growth of:","Thermophiles|Thermodurics|Psychrotrophs|Mesophiles"],
+[12,76,"Pasteurized milk should not be kept in the plant more than:","24 hours|48 hours|3 days|15 days"],
+[12,78,"NOT true for sterilized milk:","Expires within 15 days|Negative turbidity test|SNF 8.9%|Fat not less than 3%"],
+[12,96,"Dairy equipment is pre-rinsed with:","Warm water|Cold water|Detergent|Sanitizer"],
+[12,101,"Sanitizing by immersion in boiling water suits:","Milk cans|Pipelines|Milk tanks|All"],
+[1,103,"Physical nature of milk is complicated due to its:","Various constituents|Adulteration|Souring|Processing"],
+[5,112,"Which group could survive pasteurization temperature?","Thermophilic|Mesophilic|Psychrotrophic|Psychrophilic"]
+])D.push([l,'Book, Q'+n,s,o,'⚠️ مش مضمونة، اسأل عنها. الأرجح: '+o.split('|')[0]+'. '+(x||'')]);
+{const N='⚠️ مش مذكورة صراحة في المحاضرة، اسأل عنها.',R={
+'MCQ 1, Q1':'محاضرة 1: Colostrum فيه 68% water عند الولادة، و 86% ده اللبن بعد 5 أيام.',
+'MCQ 1, Q5':'محاضرة 1: Fat هو organ & species specific، خصوصًا FA composition.',
+'MCQ 1, Q6':'محاضرة 1: الحلب 3-4 مرات بيزود Fat % عن مرتين.',
+'MCQ 1, Q7':'محاضرة 1: Fat % بيقل في أول 3 شهور وبعدين يزيد.',
+'MCQ 1, Q8':'محاضرة 2: White من انعكاس الضوء (Ca caseinate)، و Greenish من Riboflavin.',
+'MCQ 1, Q9':'محاضرة 2: Physiological في نهاية lactation، و Pathological في Mastitis.',
+'MCQ 1, Q10':'محاضرة 2: الـ Viscosity حسب composition وحالة protein و fat والحرارة.',
+'MCQ 1, Q11':'محاضرة 2: Salty taste سببه Lactose قليل و Cl عالي.',
+'MCQ 1, Q17':'محاضرة 2: Casein بيتصرف كـ acid أو base.',
+'All MCQs, Q1':'محاضرة 1: Casein بيتصنع في الـ mammary gland.',
+'All MCQs, Q11':'محاضرة 1: بعض المكونات بتعدي من الدم مباشرة.',
+'All MCQs, Q12':'محاضرة 1: Lactose بيتصنع في Golgi apparatus.',
+'All MCQs, Q18':'محاضرة 3: Lactose مسؤول عن حوالي 50% من osmotic pressure.',
+'All MCQs, Q8':N,'All MCQs, Q10':N,'All MCQs, Q13':N,'All MCQs, Q16':N,'All MCQs, Q7':N,
+'Book, Q13':N,'Book, Q30':N,'Book, Q103':N,
+'Book, Q64':'محاضرة 2: Isoelectric point للـ Casein = 4.7.',
+'Book, Q85':'محاضرة 2: الريحة بتختفي بالتبريد أو الترك.',
+'Book, Q90':'محاضرة 2: R.I بيكشف إضافة المية.',
+'Book, Q93':'محاضرة 2: Adhesiveness بسبب Casein.',
+'Book, Q95':'محاضرة 2: Natural acidity من protein و phosphate و citrate.',
+'Book, Q105':'محاضرة 1: Colostrum قليل في Lactose.'};
+for(const q of D){const k=q[1].split(' | ')[0];if((q[0]==1||q[0]==2)&&R[k])q[4]=R[k]}}
+{const N='⚠️ مش مذكورة صراحة في المحاضرة، اسأل عنها.',R={
+'Mansoura 2025, Q40':'محاضرة 4: Humanized milk بنقلل فيها Protein خصوصًا Casein.',
+'MCQ 1, Q13':'محاضرة 3: Ca phosphate و Hydrophobic interaction و C-terminal بتاع K-casein.',
+'MCQ 1, Q14':'محاضرة 3: قلة ذوبان Lactose بتعمل crystallization.',
+'MCQ 1, Q20':'محاضرة 3: الـ membrane بيمنع تجمع fat globules.',
+'MCQ 1, Q21':'محاضرة 3: Essential FA هي Linoleic و Linolenic و Arachidonic.',
+'MCQ 1, Q22':'محاضرة 3: Cotton seed meal بيرفع melting point.',
+'MCQ 1, Q23':'محاضرة 3: Choline → Trimethylamine → fishy odor.',
+'MCQ 1, Q25':'محاضرة 3: Amylase مع Catalase test معيار للبن udder مصاب.',
+'MCQ 1, Q26':'محاضرة 3: Alkaline phosphatase بيتكسر عند 63°C/30 min.',
+'MCQ 1, Q27':'محاضرة 3: Catalase و Reductase للـ hygienic condition.',
+'MCQ 1, Q30':'محاضرة 4: Ca:P حوالي 1.4:1.',
+'MCQ 1, Q62':'محاضرة 4: اللبن ناقص Fe و Cu و Vit D، و S-amino acids قليلة.',
+'All MCQs, Q4':'محاضرة 4: Galactosemia فيها vomiting و diarrhea و cataract.',
+'All MCQs, Q5':'محاضرة 4: Cow milk Casein أعلى (2.5% مقابل 0.43%).',
+'Book, Q14':'محاضرة 1: Milk fat عبارة عن emulsion.',
+'Book, Q15':'محاضرة 3: Lauric من medium chain.',
+'Book, Q48':'محاضرة 3: α monohydrate و α & β anhydride.',
+'Book, Q50':'محاضرة 3: أكسدة unsaturated FA.',
+'Book, Q68':'محاضرة 3: Vit C ذائب في المية.',
+'Book, Q1':N,'Mid-term, Q11':N,'Mansoura 2025, Q37':N,'All MCQs, Q3':N};
+for(const q of D){const k=q[1].split(' | ')[0];if(k=='Mansoura 2025, Q40')q[3]=q[3].replace('vitamin D','vitamin A');if((q[0]>=1&&q[0]<=4)&&R[k])q[4]=R[k]}}
+{const set=(k,o,x)=>{for(const q of D)if(q[1].split(' | ')[0]==k){if(o)q[3]=o;q[4]=x}};
+set('Mansoura 2025, Q60','Str. cremoris var. hollandicus|Str. lactis var. maltigenes|Achromobacter lipolyticum|Alcaligenes viscolactis','محاضرة 5: Str. cremoris var. hollandicus من أسباب Ropiness، و Alcaligenes viscolactis مذكور تحت Alkali production.');
+set('Book, Q57','0.61|0.88|0.65|0.75','محاضرة 5: الـ Fungi تقدر تعيش لحد Aw 0.60.');
+set('Mansoura 2025, Q56','','محاضرة 5: Halophilic (تستحمل low Aw) زي Fungi و TB.');
+set('MCQ 1, Q68','','⚠️ محاضرة 5 بتدي مثال Halophilic: Fungi و TB، و Staph مع Osmophilic. الأرجح هنا Staphylococci.');
+set('Book, Q6','','سكشن 9: الحد 2.5، أقل منه Normal وأكتر منه Abnormal. صياغة السؤال 2-5 غالبًا قصدها 2.5.');}
+{const N='⚠️ مش مذكورة صراحة في المحاضرة، اسأل عنها.',R={
+'MCQ 1, Q38':'محاضرة 8: High incidence (>10%) → Bang\'s method.',
+'MCQ 1, Q63':'محاضرة 8: Coliforms بتتدمر بسهولة بالعوامل البيئية.',
+'MCQ 1, Q64':'محاضرة 8: Q fever مرض، مش indicator organism.',
+'MCQ 1, Q65':'محاضرة 8: Enterococci = old contamination ودليل على enteric viruses.',
+'Revision, Q2':'محاضرة 8: Milk Ring Test للـ Brucella.',
+'MCQ 1, Q67':'محاضرة 9: Infection = الميكروب نفسه بيتبلع.',
+'MCQ 1, Q79':'محاضرة 9: B. cereus عنده emetic (stable) و diarrheal (labile).',
+'MCQ 1, Q80':'محاضرة 9: Aflatoxins heat stable.',
+'MCQ 1, Q70':'محاضرة 11: Staph. aureus من أسباب Mastitis.',
+'MCQ 1, Q71':'محاضرة 11: Listeriosis تعمل meningitis و encephalitis.',
+'MCQ 1, Q73':'محاضرة 11: Scarlet fever من أصل بشري.',
+'MCQ 1, Q74':'محاضرة 11: Shigella (flexneri) → Dysentery.',
+'MCQ 1, Q75':'محاضرة 11: Coxiella بتستحمل normal pasteurization.',
+'MCQ 1, Q76':'محاضرة 11: Anthrax، وبينزل في اللبن قبل الوفاة مباشرة.',
+'Revision, Q19':'محاضرة 11: Hepatitis A من أصل بشري.',
+'Revision, Q54':'محاضرة 11: Typhoid من مضاعفاته intestinal ulcer.',
+'Book, Q22':N,'Book, Q12':N,'MCQ 1, Q78':N,'Book, Q82':N,'Book, Q83':N,'Book, Q84':N,'Book, Q92':N};
+for(const q of D){const k=q[1].split(' | ')[0];if(q[0]>=8&&q[0]<=11&&R[k])q[4]=R[k]}}
 home();
 </script></body></html>
