@@ -111,6 +111,25 @@ h1,h1:first-child,section,main>.q,h2,main>p,.bar+p{background:#121114;border:3px
 h1,h1:first-child{box-shadow:inset 0 -6px 0 #8a2fb0,inset 0 0 0 3px #2b2830;padding-bottom:18px}
 .ex{background:#1b1721;border-inline-start:6px solid #c35ae0}
 .bar{border:3px solid #000;background:#161618}.bar i{background:repeating-linear-gradient(90deg,#c35ae0 0 14px,#8a2fb0 14px 18px)}
+</style>
+<style>
+/* final: night farm colours, normal font */
+:root,:root[data-theme]:root{--bg:#1c1929;--card:#2a253a;--ink:#f1edf7;--mute:#bdb4cf;--line:#453d5e;--hi:#f2c57c;--ok:#3f6b55;--no:#80445a}
+body,button,.en,h1,h1:first-child,h2,.ex{font-family:Cairo,system-ui,sans-serif}
+body{background:linear-gradient(#1c1929,#221d31) fixed;font-size:16px}
+body::after{opacity:1;height:22px;background:repeating-linear-gradient(90deg,#5b7c5e 0 12px,#4f6e54 12px 24px) top/100% 8px no-repeat,#493b41}
+button,button:hover:not(:disabled){background:#383150;border:1px solid #4d4469;border-radius:12px;box-shadow:0 3px 0 #14111f;font-size:1rem;font-weight:600}
+button:hover:not(:disabled){background:#443b61;box-shadow:0 3px 0 #14111f}
+button.ok,button.ok:hover:not(:disabled){background:#3f6b55;border-color:#6fae8b}
+button.no,button.no:hover:not(:disabled){background:#80445a;border-color:#c4738f}
+h1,h1:first-child,section,main>.q,h2,main>p,.bar+p{background:#2a253a;border:1px solid #453d5e;border-radius:18px;box-shadow:0 6px 18px #0004}
+h1,h1:first-child{font-size:1.55rem;padding:14px}
+section{padding:8px 14px 14px}
+.q,section .q,main>.q{font-size:1.1rem;font-weight:700;line-height:1.55}
+.ex{background:#332c48;border-radius:12px;border-inline-start:4px solid #f2c57c}
+.bar{border:0;border-radius:9px;height:12px;background:#383150}.bar i{background:#f4f1ea}
+h1:not(:first-child)::before{content:none}
+h1:first-child::before{width:100%;max-width:360px;height:auto;aspect-ratio:64/26;border-radius:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 26' shape-rendering='crispEdges'%3E%3Cpath fill='%23221e36' d='M0 0h64v26H0z'/%3E%3Cpath fill='%23cbbcf0' d='M14 4h1v1h-1zM27 2h1v1h-1zM52 3h1v1h-1zM34 7h1v1h-1z'/%3E%3Cpath fill='%23f4e3b5' d='M44 3h3v1h1v3h-1v1h-3V7h-1V4h1z'/%3E%3Cpath fill='%23f2c57c' fill-opacity='.16' d='M2 4h9v12H2z'/%3E%3Cpath fill='%23595072' d='M6 0h1v6H6zM4 6h5v1H4zM4 13h5v1H4z'/%3E%3Cpath fill='%23ffd489' d='M5 7h3v6H5z'/%3E%3Cpath fill='%23b48d63' d='M13 16h11v6H13z'/%3E%3Cpath fill='%23f5efe6' d='M13 14h11v3h-2v1h-2v-1h-3v1h-2v-1h-2z'/%3E%3Cpath fill='%23d0687c' d='M15 13h2v2h-2zM20 13h2v2h-2z'/%3E%3Cpath fill='%23a7adc2' d='M27 13h9v2h1v2h-1v5h-9v-5h-1v-2h1zM29 11h5v1h-5z'/%3E%3Cpath fill='%23fbf9f4' d='M28 13h7v2h-7z'/%3E%3Cpath fill='%23f1ece2' d='M40 14h14v6H40zM51 8h9v9h-9zM41 20h2v2h-2zM45 20h2v2h-2zM51 20h2v2h-2z'/%3E%3Cpath fill='%23332d3f' d='M42 14h4v3h-4zM47 17h3v3h-3zM51 8h3v4h-3zM58 8h2v3h-2zM53 11h1v2h-1zM57 11h1v2h-1zM38 14h2v5h-2z'/%3E%3Cpath fill='%23c9a06f' d='M50 7h2v2h-2zM59 7h2v2h-2z'/%3E%3Cpath fill='%23e39aa9' d='M52 14h7v4h-7zM46 20h4v1h-4z'/%3E%3Cpath fill='%23803a52' d='M54 15h1v2h-1zM56 15h1v2h-1z'/%3E%3Cpath fill='%235b7c5e' d='M0 22h64v2H0z'/%3E%3Cpath fill='%23493b41' d='M0 24h64v2H0z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style></head><body><main id="app"></main>
 <script>
 const L={1:"المقدمة",2:"الخواص الطبيعية",4:"القيمة الغذائية",6:"ممارسات المزرعة",9:"التسمم الغذائي",10:"جودة اللبن الخام",11:"أمراض منقولة باللبن"};
