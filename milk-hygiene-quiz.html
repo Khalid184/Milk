@@ -36,6 +36,23 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 4px 4px 
 section{background:var(--card);border:4px solid var(--line);box-shadow:6px 6px 0 #0004;padding:4px 12px 12px;margin:18px 0}
 .ex{background:#f2b53a26;border:3px dashed var(--hi);padding:8px 12px}
 .bar{border:3px solid var(--line);border-radius:0;height:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* more blocky: dirt world, stone buttons, milk */
+body{font-family:'Pixelify Sans',Cairo,monospace;background-color:#79553a;background-image:conic-gradient(#0000 25%,#0002 0 50%,#0000 0 75%,#fff1 0),conic-gradient(#0003 25%,#0000 0 50%,#fff1 0 75%,#0000 0);background-size:32px 32px,48px 48px;image-rendering:pixelated}
+main{image-rendering:pixelated}
+button{font-family:inherit;background:#c6c6c6;color:#161616;border:3px solid #000;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555;text-shadow:1px 1px 0 #fff8;font-size:1.05rem}
+button:hover:not(:disabled){background:#b9c4ff}
+button.ok{background:#6fcf4a}button.no{background:#f0705f}
+h1{position:relative;background:#fffdf4;color:#1d2b22;border:4px solid #000;box-shadow:inset 0 14px 0 #5fae3a,inset 0 20px 0 #4c9430,6px 6px 0 #0006;padding-top:30px;text-shadow:3px 3px 0 #9fd8f5}
+h1:first-child::after{content:'+100% Calcium!';position:absolute;right:-4px;bottom:-12px;transform:rotate(-8deg);font:700 .95rem 'Pixelify Sans',monospace;background:#ffe14d;color:#3a2a00;border:3px solid #000;padding:0 8px}
+h2,main>p,.bar+p{background:#000a;color:#fff;border:3px solid #000;padding:6px 10px}
+section{background:#fffdf4;color:#1d2b22;border:4px solid #000;box-shadow:inset 0 0 0 4px #c9a66b,6px 6px 0 #0006;padding:10px 14px 14px}
+section .q::before,main>.q::before{content:'';display:inline-block;width:22px;height:24px;margin-right:8px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23222' d='M2 0h7v1h1v3h1v2h-1v6H1V6H0V4h1V1h1z'/%3E%3Cpath fill='%239aa4ab' d='M2 1h7v3H8V2H3v2H2zM2 5h7v6H2z'/%3E%3Cpath fill='%23fff' d='M2 4h7v3H7v1H6V7H2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ex{background:#fff3c4;color:#1d2b22;border:3px solid #000}.ex p{color:#4d5f52}
+.bar{background:#3a3a3a;border:3px solid #000;height:20px}.bar i{background:repeating-linear-gradient(90deg,#fff 0 14px,#cfe3ee 14px 18px)}
+main>.q{background:#fffdf4;color:#1d2b22;border:4px solid #000;padding:10px}
 </style></head><body><main id="app"></main>
 <script>
 const L={1:"المقدمة",2:"الخواص الطبيعية",4:"القيمة الغذائية",6:"ممارسات المزرعة",9:"التسمم الغذائي",10:"جودة اللبن الخام",11:"أمراض منقولة باللبن"};
